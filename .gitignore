@@ -1,0 +1,28 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.local
+
+# Models (NEVER commit 1-2 GB files)
+models/
+*.gguf
+*.bin
+
+# Logs & uploads
+logs/
+uploads/
+temp/
+*.pdf
+*.docx
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+
+# Streamlit
+.streamlit/secrets.toml

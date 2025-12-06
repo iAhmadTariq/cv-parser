@@ -1,0 +1,174 @@
+# ===========================
+# HR CV SCORING CONFIGURATION
+# ===========================
+
+# Main category weights (must sum to 1.0)
+weights:
+  skills: 0.30           # 30% - MOST IMPORTANT (HR feedback!)
+  experience: 0.35       # 35% - EQUALLY IMPORTANT
+  education: 0.15        # 15% - Important but not critical
+  publications: 0.10     # 10% - Nice to have (bonus for researchers)
+  awards: 0.10           # 10% - Small bonus
+# Sub-criteria weights for Education
+subweights:
+  education:
+    degree_level: 0.60      # 60% from degree type
+    gpa: 0.20               # 20% from GPA (less important for experienced)
+    university_tier: 0.20   # 20% from university
+  experience:
+    duration: 0.40          # 40% from years of experience
+    seniority: 0.35         # 35% from job level
+    relevance: 0.25         # 25% from domain match
+  publications:
+    count: 0.40             # 40% from number
+    author_position: 0.30   # 30% from authorship
+    venue_quality: 0.30     # 30% from venue
+  skills:
+    count: 0.50             # 50% from number of skills
+    technical_depth: 0.30   # 30% from advanced skills
+    relevance: 0.20         # 20% from job-relevant skills
+# Scoring policies
+policies:
+  # Penalties (REDUCED - be more forgiving!)
+  missing_gpa_penalty: 0.05          # Only 5% penalty (experience matters more)
+  missing_publications_penalty: 0.0   # NO penalty! (not everyone publishes)
+  missing_end_date_penalty: 0.05     # Small penalty for unclear dates
+  # Bonuses
+  min_months_experience_for_bonus: 24  # 2+ years experience
+  experience_bonus: 0.15                # 15% bonus
+  first_author_bonus: 0.10              # 10% bonus (reduced)
+  senior_position_bonus: 0.20           # 20% bonus for senior roles
+  # Skills preferences
+  preferred_skills:
+    - "Python"
+    - "Machine Learning"
+    - "Deep Learning"
+    - "NLP"
+    - "TensorFlow"
+    - "PyTorch"
+    - "Leadership"
+    - "Project Management"
+  skill_match_bonus_per_skill: 0.02   # 2% bonus per matching skill
+  # Domain preferences
+  preferred_domain: "AI/ML"
+  domain_match_bonus: 0.10
+# Degree level scoring (HIGH SCHOOL included!)
+degree_scores:
+  # Doctorate level
+  PhD: 100
+  Doctorate: 100
+  "Ph.D": 100
+  DPhil: 100
+  # Masters level
+  Masters: 95
+  MSc: 95
+  "M.S": 95
+  "M.Sc": 95
+  MBA: 95
+  MA: 95
+  MEng: 95
+  # Bachelors level
+  Bachelors: 90
+  BSc: 90
+  "B.S": 90
+  "B.Sc": 90
+  BA: 90
+  BEng: 90
+  BTech: 90
+  # Associate/Diploma
+  Associate: 50
+  Diploma: 50
+  # High School (minimum requirement)
+  "High School": 40
+  "Secondary School": 40
+  "A-Levels": 45
+  "O-Levels": 20
+  HSC: 40
+  SSC: 20
+# University tier scoring
+university_tiers:
+  tier_1: 100  # Top universities
+  tier_2: 95   # Top Local universities
+  tier_3: 90   # Good universities
+  tier_4: 80   # Average universities
+  tier_5: 70   # Local universities
+  unknown: 50  # Unknown (don't penalize too much!)
+# University mapping (expand this with your country's universities!)
+university_mapping:
+  # US Top Tier
+  "Stanford University": "tier_1"
+  "MIT": "tier_1"
+  "Harvard University": "tier_1"
+  "UC Berkeley": "tier_1"
+  "Carnegie Mellon": "tier_1"
+  # UK Top Tier
+  "Oxford": "tier_1"
+  "Cambridge": "tier_1"
+  "Imperial College": "tier_1"
+  "NUST": "tier_2"
+  "LUMS": "tier_2"
+  "FAST": "tier_2"
+  "Temple University": "tier_3"
+  "UMT": "tier_3"
+  "UET": "tier_3"
+# Publication venue scores
+venue_scores:
+  "NeurIPS": 100
+  "ICML": 100
+  "ICLR": 100
+  "CVPR": 100
+  "ACL": 95
+  "EMNLP": 95
+  "Nature": 100
+  "Science": 100
+  "unknown": 50
+# Seniority keywords and scores
+seniority_scores:
+  # Executive level
+  "CEO": 100
+  "CTO": 100
+  "VP": 95
+  "Vice President": 95
+  # Management level
+  "Director": 90
+  "Senior Manager": 85
+  "Manager": 80
+  "Engineering Manager": 85  # Specific to your dataset
+  "Product Manager": 80
+  # Senior individual contributor
+  "Principal": 85
+  "Staff": 80
+  "Senior": 75
+  "Lead": 75
+  "Architect": 80
+  # Mid-level
+  "Engineer": 60
+  "Developer": 60
+  "Scientist": 65
+  "Analyst": 60
+  # Junior level
+  "Junior": 40
+  "Associate": 45
+  "Intern": 25
+  "Trainee": 25
+# Technical skills categorization (for depth scoring)
+advanced_technical_skills:
+  - "Machine Learning"
+  - "Deep Learning"
+  - "NLP"
+  - "Computer Vision"
+  - "PyTorch"
+  - "TensorFlow"
+  - "Kubernetes"
+  - "Docker"
+  - "AWS"
+  - "System Design"
+  - "Distributed Systems"
+  - "Data Science"
+  - "AI"
+  - "Artificial Intelligence"
+# Minimum requirements 
+minimum_requirements:
+  min_education_level: "High School"  
+  min_months_experience: 0             # 0 = accept fresh graduates
+  min_skills_count: 3                  # At least 3 skills

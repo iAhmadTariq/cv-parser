@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+pymupdf
+python-docx
+# langdetect
+# pytesseract
+# pdf2image
+llama-cpp-python
+pyyaml
+tqdm
+python-dotenv
+instructor
+streamlit
+requests
